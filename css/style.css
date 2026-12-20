@@ -146,6 +146,9 @@
 .footer-logo{margin-bottom:var(--spacing-md)}
 .footer p{margin-bottom:var(--spacing-sm)}
 .footer-nota{font-size:.9rem;opacity:.75;margin-bottom:0}
+.footer-contato{list-style:none;padding:0;margin:0 0 var(--spacing-md)}
+.footer-contato li{margin-bottom:0.4rem}
+.footer-contato a{color:inherit}
 
 /* ---------------- telas pequenas ---------------- */
 @media (max-width:768px){

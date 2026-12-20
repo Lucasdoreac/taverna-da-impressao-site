@@ -131,12 +131,8 @@
 .canal strong{display:block;font-family:var(--font-titulo);font-size:1.2rem;color:var(--cor-primaria)}
 .canal span{font-size:.95rem;color:var(--cor-tech)}
 
-/* Canal ainda não configurado: fica evidente em vez de virar link morto. */
-.canal[href="#"]{opacity:.55;cursor:not-allowed}
-.canal[href="#"]::after{
-    content:" — canal em configuração";
-    font-size:.85rem;color:var(--cor-destaque);font-weight:bold;
-}
+.canal[aria-disabled="true"]{opacity:.7;cursor:default}
+.canal[aria-disabled="true"]:hover{border-color:var(--cor-borda);box-shadow:none}
 
 .nota{font-size:.95rem;color:var(--cor-tech)}
 
@@ -230,6 +226,5 @@
         border:1px solid #ddd;
     }
 
-    .canal[href]::after{content:" (" attr(href) ")";font-size:.85em}
 }
 

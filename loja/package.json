@@ -1,0 +1,20 @@
+{
+  "name": "taverna-loja",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "paginas": "node ferramentas/paginas.mjs",
+    "pecas": "node ferramentas/ilustrar.mjs",
+    "dev": "wrangler dev --port 8788",
+    "leve": "node testes/supabase-leve.mjs",
+    "testar": "node --test --test-concurrency=1 testes/banco.test.mjs testes/api.test.mjs",
+    "telas": "node testes/telas.mjs",
+    "ensaio": "wrangler deploy --dry-run --outdir dist"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "wrangler": "4.177.0"
+  }
+}

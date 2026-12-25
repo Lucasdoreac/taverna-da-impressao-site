@@ -192,6 +192,8 @@ async function entrarOuCriar(c, rota) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) throw new Erro(400, 'EMAIL_INVALIDO')
   if (senha.length < 8 || senha.length > 72) throw new Erro(400, 'SENHA_CURTA')
   const ip = c.req.headers.get('cf-connecting-ip') ?? 'local'
+  // Por conta, contra adivinhar senha; por endereço, contra criar contas em massa.
+  await limitar(c.env.LIMITE_IP, ip)
   await limitar(c.env.LIMITE_ENTRADA, `${ip}|${email}`)
   return entrar(c, rota, { email, password: senha })
 }

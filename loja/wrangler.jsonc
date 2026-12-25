@@ -14,7 +14,8 @@
   },
   "ratelimits": [
     { "name": "LIMITE_ENTRADA", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "LIMITE_PEDIDO", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+    { "name": "LIMITE_PEDIDO", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } },
+    { "name": "LIMITE_IP", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
   ],
   // Valores do ambiente de teste local. Os de produção entram quando o projeto Supabase for escolhido.
   // A chave publicável é pública por definição; a chave secreta não é usada em lugar nenhum.

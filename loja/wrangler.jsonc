@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taverna-loja",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    // Só a API gasta a cota diária de execuções; página, estilo e imagem saem direto.
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    { "name": "LIMITE_ENTRADA", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "LIMITE_PEDIDO", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+  ],
+  // Valores do ambiente de teste local. Os de produção entram quando o projeto Supabase for escolhido.
+  // A chave publicável é pública por definição; a chave secreta não é usada em lugar nenhum.
+  "vars": {
+    "SUPABASE_URL": "http://127.0.0.1:54390",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_local"
+  }
+}

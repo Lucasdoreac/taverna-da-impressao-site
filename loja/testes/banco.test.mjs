@@ -6,6 +6,8 @@ import { api, contaNoBanco, sql, uuid, variacao, estoque } from './apoio.mjs'
 const visita = api()
 let ana, beto, equipe, admin, bau, ovo
 before(async () => {
+  // Sobra de rodada interrompida não pode contar como catálogo.
+  await sql(`update public.produtos set ativo = false where slug ~ '^(escudo-de-teste|teste|t)-'`)
   ana = await contaNoBanco('ana'); beto = await contaNoBanco('beto')
   equipe = await contaNoBanco('equipe', 'equipe'); admin = await contaNoBanco('admin', 'admin')
   bau = await variacao('EX-BAU-1'); ovo = await variacao('EX-OVO-P')

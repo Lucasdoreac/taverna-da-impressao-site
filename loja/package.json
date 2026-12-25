@@ -4,6 +4,7 @@
   "type": "module",
   "engines": { "node": ">=22.19" },
   "scripts": {
+    "paginas": "node ferramentas/paginas.mjs",
     "pecas": "node ferramentas/ilustrar.mjs",
     "dev": "wrangler dev --port 8788",
     "leve": "node testes/supabase-leve.mjs",

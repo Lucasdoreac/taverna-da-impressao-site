@@ -464,11 +464,11 @@ language sql stable set search_path = '' as $$
             where v.produto_id = p.id and v.ativa), '')
         ) like '%' || w || '%')
   ), achados as (
-    select b.*, x.preco, x.variacoes, x.estoque,
+    select b.*, x.preco, x.preco_maior, x.variacoes, x.estoque,
       (select count(*) from palavras where b.nome_n like '%' || w || '%') as pontos
     from base b cross join lateral (
       -- Preço e pronta entrega têm de valer para a mesma variação.
-      select min(v.preco_centavos) as preco, count(*) as variacoes, sum(v.estoque) as estoque
+      select min(v.preco_centavos) as preco, max(v.preco_centavos) as preco_maior, count(*) as variacoes, sum(v.estoque) as estoque
       from public.variacoes v where v.produto_id = b.id and v.ativa
         and (p_min is null or v.preco_centavos >= p_min) and (p_max is null or v.preco_centavos <= p_max)
         and (not coalesce(p_pronta, false) or v.estoque > 0)
@@ -487,7 +487,7 @@ language sql stable set search_path = '' as $$
     'por_pagina', 12,
     'produtos', coalesce((select jsonb_agg(jsonb_build_object('slug', g.slug, 'nome', g.nome, 'resumo', g.resumo,
         'categoria', g.cat_nome, 'material', g.material, 'escala', g.escala, 'preco_centavos', g.preco,
-        'variacoes', g.variacoes, 'pronta', g.estoque > 0,
+        'varia_preco', g.preco_maior > g.preco, 'pronta', g.estoque > 0,
         'imagem', (select jsonb_build_object('caminho', m.caminho, 'alt', m.alt) from public.imagens_produto m
           where m.produto_id = g.id order by m.ordem, m.id limit 1)) order by g.n) from pagina g), '[]'),
     'filtros', jsonb_build_object(

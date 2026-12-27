@@ -11,7 +11,7 @@ const moldura = ({ titulo, script, classe = '', corpo }) => `<!doctype html>
 <link rel="icon" href="/marca.svg" type="image/svg+xml">
 <link rel="preload" href="/fontes/medievalsharp.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/loja.css">
-${script ? `<script type="module" src="/js/${script}.js"></script>\n` : ''}</head>
+${script === "catalogo" ? '<link rel="stylesheet" href="/vitrine-3d.css">\n' : ''}${script ? `<script type="module" src="/js/${script}.js"></script>\n` : ''}${script === "catalogo" ? '<script type="module" src="/js/vitrine-3d.js"></script>\n' : ''}</head>
 <body${classe && ` class="${classe}"`}>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <aside class="aviso" id="aviso-teste" aria-label="Aviso"><strong>Loja em teste.</strong> Produtos, preços e estoque são de exemplo. Nada é cobrado nem entregue.</aside>
@@ -43,13 +43,45 @@ ${corpo}
 `
 
 const PAGINAS = {
-  'index.html': { titulo: 'Loja', script: 'catalogo', classe: 'inicio', corpo: `<div class="abertura">
-  <div>
-    <h1>Peças para a sua mesa, camada por camada</h1>
-    <p>Miniaturas, cenário, acessórios e organizadores para RPG e jogos de tabuleiro.</p>
+  'index.html': { titulo: 'Loja', script: 'catalogo', classe: 'inicio', corpo: `<div class="abertura abertura-3d">
+  <div class="intro3d">
+    <span class="selo3d">Oficina digital · Filamento e resina</span>
+    <h1>Da masmorra à sua mesa.</h1>
+    <p>Explore o relevo, os detalhes e as proporções de modelos 3D reais. Miniaturas e cenários para quem vive a aventura.</p>
+    <p class="aviso3d">Amostras digitais de terceiros com licença; não são peças impressas ou vendidas pela Taverna. Impressão local não testada.</p>
+    <a class="botao leve ir-kids" href="#kids">Conhecer a área Kids ↓</a>
   </div>
-  <img class="imprime" src="/pecas/torre-de-dados.svg" alt="" width="380" height="312">
+  <section id="modelos3d" aria-labelledby="titulo3d">
+    <h2 id="titulo3d">Galeria de modelos 3D</h2>
+    <div id="palco3d" class="palco3d" data-carregado="">
+      <canvas id="canvas3d" role="img" aria-label="Gárgula: visualização digital em três dimensões" width="640" height="420"></canvas>
+      <div class="legenda3d"><span>MODELO DIGITAL • GLB</span><span>GEOMETRIA ORIGINAL</span></div>
+    </div>
+    <p id="estado3d" class="estado3d" role="status">Carregando a vitrine interativa. Se o 3D não abrir, consulte as fontes abaixo.</p>
+    <div id="controles3d" class="controles3d" hidden>
+      <button type="button" class="leve" data-angulo="-0.6" aria-label="Girar para a esquerda">← Girar</button>
+      <button type="button" class="leve" id="reset3d">Repor vista</button>
+      <button type="button" class="leve" data-angulo="0.6" aria-label="Girar para a direita">Girar →</button>
+    </div>
+    <div class="seletores3d" aria-label="Escolher modelo 3D">
+      <button type="button" data-modelo3d="gargula" aria-pressed="true">Gárgula</button>
+      <button type="button" data-modelo3d="escada-pedra" aria-pressed="false">Escada</button>
+      <button type="button" data-modelo3d="base-pedra" aria-pressed="false">Base modular</button>
+    </div>
+    <div class="ficha3d">
+      <h3 id="nome3d">Gárgula Sculptember</h3>
+      <p><span id="triangulos3d">354.886 triângulos, sem decimação</span> · <span id="dimensoes3d">80,3 × 70,5 × 67,5 mm</span>.</p>
+      <p id="processo3d">Modelo de referência para FDM e resina; impressão local não testada.</p>
+      <p class="credito3d">Autor: <span id="autor3d">3D Printy</span> · <a id="origem3d" href="https://www.thingiverse.com/thing:6779576">Ver origem</a> · <a id="licenca3d" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p class="credito3d"><a href="/modelos3d/manifesto.json">Créditos, licença, dimensões e integridade dos três modelos</a>. Escada e base: OpenVLex 2 / OpenForge 2.0, CC BY-SA 4.0. Conversão STL → GLB sem reduzir faces; aparência e escala de visualização ilustrativas.</p>
+    </div>
+  </section>
 </div>
+<section id="kids" class="entrada-kids" aria-labelledby="titulo-kids">
+  <span class="selo-kids">Para pequenos aventureiros</span>
+  <h2 id="titulo-kids">Taverna Kids</h2>
+  <p>Modelos ilustrativos low poly e catálogo de demonstração. Os preços, estoque e pedidos abaixo continuam fictícios.</p>
+</section>
 <nav class="categorias" id="categorias" aria-label="Categorias"></nav>
 <div class="vitrine">
   <details class="filtros" id="filtros">

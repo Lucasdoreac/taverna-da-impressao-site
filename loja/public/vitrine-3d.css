@@ -1,0 +1,36 @@
+/* Uma única cena 3D em primeiro plano, a linha ilustrativa em Kids. */
+.abertura.abertura-3d { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: clamp(1.25rem,4vw,4rem); padding-block: clamp(1.5rem,4vw,3rem); align-items:center; }
+.intro3d h1 { font-size:clamp(2.4rem,4.7vw,4.9rem); letter-spacing:-.03em; max-width:12ch; }
+.selo3d,.selo-kids { display:block; letter-spacing:.09em; font-size:.8rem; font-weight:700; text-transform:uppercase; color:#d9b98c; margin-bottom:.85rem; }
+.abertura .intro3d p { margin:1rem 0; max-width:40ch; font-size:1.07rem; }
+.abertura .intro3d .aviso3d { color:#d4c7b0; font-size:.88rem; border-left:2px solid #c2b280; padding-left:1rem; }
+.intro3d .ir-kids { color:#f5f1e6; margin-top:.4rem; }
+#modelos3d { min-width:0; border:1px solid #615446; padding:clamp(.75rem,2vw,1.2rem); background:#1c1917; }
+#modelos3d h2 { font-size:1rem; letter-spacing:.07em; text-transform:uppercase; margin:0 0 .8rem; color:#e0c795; }
+.palco3d { position:relative; width:100%; height:clamp(16rem,34vw,23rem); background:#24211e; border:1px solid #64564a; overflow:hidden; }
+.palco3d canvas { display:block; width:100%; height:100%; touch-action:pan-y!important; }
+.legenda3d { position:absolute; bottom:.5rem; left:.5rem; right:.5rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.2rem; color:#e9d8b8; font-size:.65rem; letter-spacing:.08em; pointer-events:none; }
+.legenda3d span { background:#1b1815; padding:.25rem .4rem; }
+.abertura .estado3d { color:#d9d0bf; font-size:.85rem; margin:.65rem 0; max-width:none; min-height:2.6em; }
+.controles3d,.seletores3d { display:flex; gap:.45rem; margin:.55rem 0; }
+.controles3d button,.seletores3d button { flex:1; min-width:0; padding:.45rem .5rem; font-size:.9rem; min-height:44px; color:#f5f1e6; background:#362d25; border:1px solid #77634c; }
+.seletores3d button[aria-pressed=true] { background:#c2b280; color:#1f1a12; border-color:#c2b280; }
+#modelos3d a { color:#e2c38e; }
+.ficha3d { border-top:1px solid #615446; padding-top:.9rem; margin-top:.75rem; }
+.ficha3d h3 { font-size:1.5rem; margin:0 0 .45rem; }
+.abertura .ficha3d p { max-width:none; font-size:.9rem; margin:.35rem 0; color:#e2d9c9; }
+.abertura .ficha3d .credito3d { font-size:.78rem; color:#d5c6ad; }
+.entrada-kids { margin:2.2rem 0 1rem; border-top:1px solid var(--linha); padding-top:1.3rem; }
+.entrada-kids .selo-kids { color:var(--madeira); margin:0 0 .4rem; }
+.entrada-kids h2 { margin:0 0 .3rem; font-size:2rem; }
+.entrada-kids p { color:var(--fraco); margin:0; }
+.procurando #modelos3d,.procurando .intro3d .ir-kids,.procurando .intro3d .selo3d { display:none; }
+.procurando .abertura.abertura-3d { grid-template-columns:1fr; padding-block:1rem; }
+@media(max-width:59.99rem) {
+ .abertura.abertura-3d { grid-template-columns:1fr; gap:1.25rem; padding-block:1.35rem; }
+ .intro3d h1 { font-size:clamp(2.25rem,10vw,3.7rem); }
+ .selo3d { margin-bottom:.55rem; }
+ .abertura .intro3d p { margin:.75rem 0; font-size:.95rem; }
+ .palco3d { height:clamp(15rem,70vw,22rem); }
+ .entrada-kids { margin-top:1.6rem; }
+}

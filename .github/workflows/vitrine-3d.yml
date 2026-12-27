@@ -1,0 +1,28 @@
+name: Vitrine 3D da Taverna
+on:
+  pull_request:
+    paths: ['loja/public/**', 'loja/ferramentas/vitrine-3d/**', 'loja/testes/vitrine-3d.mjs', '.github/workflows/vitrine-3d.yml']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: loja
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: loja/package-lock.json
+      - run: npm ci
+      - run: CHROME="$(command -v google-chrome)" node testes/vitrine-3d.mjs
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: prova-vitrine-3d
+          path: loja/saida-vitrine-3d
+          retention-days: 7

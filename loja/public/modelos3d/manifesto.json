@@ -1,0 +1,90 @@
+{
+  "aviso": "Amostras digitais de terceiros com licença, não são trabalhos impressos pela Taverna nem itens à venda. Não usar imagens de terceiros. Arquivos originais preservados.",
+  "modelos": [
+    {
+      "id": "gargula",
+      "nome": "Gárgula Sculptember",
+      "autor": "3D Printy",
+      "licenca": "CC BY 4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "origem": "https://www.thingiverse.com/thing:6779576",
+      "autor_url": "https://3dprinty.xyz/project/134",
+      "arquivo": "gargoyle.stl",
+      "processo": "FDM e resina; autor relata sem suportes. Impressão local não testada.",
+      "bytes": 17744384,
+      "triangulos": 354886,
+      "sha256": "82209eb140324ccccfebf58a3e44cc6b136565ae49fc6fa4e7370b28785bd872",
+      "glb": "gargula.glb",
+      "glb_bytes": 8520512,
+      "glb_sha256": "e1a2d96f7cec8825874149dc03ebe06a746dff31bf184d9fb2e0ddd09faeda2f",
+      "vertices": 177535,
+      "dimensoes_stl_mm": [
+        80.26799774169922,
+        70.53399658203125,
+        67.50499725341797
+      ],
+      "triangulos_degenerados": 1,
+      "arestas_abertas": 0,
+      "arestas_nao_manifold": 2,
+      "conversao": "Mesmas faces, sem decimação; orientação, escala nominal mm→m, centro e normais de visualização adaptados. STL original intacto."
+    },
+    {
+      "id": "escada-pedra",
+      "nome": "Escada modular de pedra",
+      "autor": "manolitto / OpenVLex 2; remixes OpenForge 2.0 de Masterwork Tools",
+      "licenca": "CC BY-SA 4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "origem": "https://github.com/manolitto/openvlex2",
+      "commit": "867d9c712a4f11cd6627f4f4212fea94c18a6836",
+      "path": "stairs_and_risers/cut_stone/square/cut_stone_stairs.square.inch.riser.2x2x1.0.openvlex.stl",
+      "arquivo": "escada-pedra.stl",
+      "processo": "Terreno modular 3D imprimível; FDM é candidato. Fatiamento e impressão local não testados.",
+      "download": "https://raw.githubusercontent.com/manolitto/openvlex2/867d9c712a4f11cd6627f4f4212fea94c18a6836/stairs_and_risers/cut_stone/square/cut_stone_stairs.square.inch.riser.2x2x1.0.openvlex.stl",
+      "bytes": 5365984,
+      "triangulos": 107318,
+      "sha256": "6db4a81acb66f8e82320b931d946c028403836065a58ab31f0663445f9bce277",
+      "glb": "escada-pedra.glb",
+      "glb_bytes": 2566900,
+      "glb_sha256": "1101f040d577856c46c0c1f96c973f6ac2dac0e7dd96cba80fb10c6aa398385f",
+      "vertices": 53252,
+      "dimensoes_stl_mm": [
+        50.79999923706055,
+        50.79600143432617,
+        25.399999618530273
+      ],
+      "triangulos_degenerados": 47,
+      "arestas_abertas": 0,
+      "arestas_nao_manifold": 457,
+      "conversao": "Mesmas faces, sem decimação; orientação, escala nominal mm→m, centro e normais de visualização adaptados. STL original intacto."
+    },
+    {
+      "id": "base-pedra",
+      "nome": "Base modular Dungeon Stone",
+      "autor": "manolitto / OpenVLex 2; remixes OpenForge 2.0 de Masterwork Tools",
+      "licenca": "CC BY-SA 4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "origem": "https://github.com/manolitto/openvlex2",
+      "commit": "867d9c712a4f11cd6627f4f4212fea94c18a6836",
+      "path": "bases/dungeon_stone/dungeon_stone#base+square.2x2.openlock,openvlex+corner.stl",
+      "arquivo": "base-pedra.stl",
+      "processo": "Componente de cenário modular; FDM é candidato. Fatiamento e impressão local não testados.",
+      "download": "https://raw.githubusercontent.com/manolitto/openvlex2/867d9c712a4f11cd6627f4f4212fea94c18a6836/bases/dungeon_stone/dungeon_stone%23base%2Bsquare.2x2.openlock%2Copenvlex%2Bcorner.stl",
+      "bytes": 1956184,
+      "triangulos": 39122,
+      "sha256": "185f44fe53710893cb8d5d95accb295d20a9d09858c8b14d4c61c21d96560c27",
+      "glb": "base-pedra.glb",
+      "glb_bytes": 938596,
+      "glb_sha256": "03834f38e47674721440be1a706d7b84ddf9652ce8bf1162e107770d3e5a53c2",
+      "vertices": 19504,
+      "dimensoes_stl_mm": [
+        51.34199905395508,
+        50.95399856567383,
+        6.0
+      ],
+      "triangulos_degenerados": 196,
+      "arestas_abertas": 0,
+      "arestas_nao_manifold": 12,
+      "conversao": "Mesmas faces, sem decimação; orientação, escala nominal mm→m, centro e normais de visualização adaptados. STL original intacto."
+    }
+  ]
+}

@@ -14,6 +14,10 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v3
 
+      # A loja não roda no GitHub Pages: fica fora do que é publicado.
+      - name: Tirar a loja do pacote
+        run: rm -rf loja
+
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4.4.1
         with:

@@ -1,0 +1,59 @@
+name: Loja
+
+on:
+  pull_request:
+    paths: ['loja/**', '.github/workflows/loja.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loja-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Sem segredo nenhum: Supabase de verdade em contêiner, dados sintéticos, nada publicado.
+  provar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: loja
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: loja/package-lock.json
+      - run: npm ci
+      - name: Páginas e ilustrações batem com o gerador
+        run: npm run paginas && npm run pecas && git diff --exit-code -- public
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.8.0
+      - name: Banco do zero, com migração e dados de exemplo
+        run: |
+          supabase start -x realtime,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          supabase status -o env --override-name api.url=SUPABASE_URL,auth.publishable_key=SUPABASE_PUBLISHABLE_KEY,db.url=DB_URL \
+            | grep -E '^(SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|DB_URL)=' | tr -d '"' >> "$GITHUB_ENV"
+      - name: Loja no ar em localhost
+        run: |
+          npx wrangler dev --port 8788 --var "SUPABASE_URL:$SUPABASE_URL" --var "SUPABASE_PUBLISHABLE_KEY:$SUPABASE_PUBLISHABLE_KEY" > wrangler.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf http://localhost:8788/api/saude; do sleep 1; done'
+      - name: Regras do banco e da API
+        run: npm run testar
+      - name: Compra e painel no navegador
+        run: npm run telas
+      - name: Ensaio de publicação
+        run: npm run ensaio
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: telas
+          path: |
+            loja/saida
+            loja/wrangler.log

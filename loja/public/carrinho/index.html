@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrinho · Taverna da Impressão</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/marca.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/medievalsharp.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/loja.css">
+<script type="module" src="/js/carrinho.js"></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<aside class="aviso" id="aviso-teste" aria-label="Aviso"><strong>Loja em teste.</strong> Produtos, preços e estoque são de exemplo. Nada é cobrado nem entregue.</aside>
+<header class="topo">
+  <a class="marca" href="/"><img src="/marca.svg" alt="" width="34" height="34"><span>Taverna da Impressão</span></a>
+  <search class="busca">
+    <form action="/" method="get" id="form-busca">
+      <label class="oculto" for="q">Buscar peças</label>
+      <input id="q" name="q" type="search" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Dragão, masmorra, dados">
+      <button type="submit">Buscar</button>
+    </form>
+  </search>
+  <nav class="atalhos" aria-label="Sua conta">
+    <a href="/painel/" id="link-painel" hidden>Painel</a>
+    <a href="/entrar/" id="link-conta">Entrar</a>
+    <a href="/carrinho/" id="link-carrinho">Carrinho <span class="conta-itens" id="conta-itens" hidden></span></a>
+  </nav>
+</header>
+<main id="conteudo" tabindex="-1">
+<noscript><p class="recado erro">A loja precisa de JavaScript para consultar preço e estoque. Sem ele, veja o <a href="https://lucasdoreac.github.io/taverna-da-impressao-site/">site da Taverna</a> e fale com a equipe por lá.</p></noscript>
+<h1>Carrinho</h1>
+<div id="recados" role="alert"></div>
+<div id="carrinho" class="espera"><p role="status">Conferindo preço e estoque…</p></div>
+</main>
+<footer class="rodape">
+  <p>Taverna da Impressão. Peças impressas sob encomenda para mesas de jogo.</p>
+  <p><a href="https://lucasdoreac.github.io/taverna-da-impressao-site/">Site e contato</a></p>
+</footer>
+</body>
+</html>
